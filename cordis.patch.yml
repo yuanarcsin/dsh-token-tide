@@ -1,0 +1,11 @@
+# Token Tide (词潮) bundle patch: mounts the server half (incremental token
+# usage aggregation over session event logs + a loopback-only usage endpoint)
+# into the profile composition. The `dsh.client` declaration in package.json
+# makes the browser half (exports "./client", served from the plugin's
+# @yuanarcsin/dsh-token-tide package) load in the web GUI.
+#
+# Local development installs this directory into a DSH profile; replace
+# <profile> with the profile you want to change (for example, desktop).
+- insert:
+    - id: token-tide
+      name: '@yuanarcsin/dsh-token-tide'

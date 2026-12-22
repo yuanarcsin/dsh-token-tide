@@ -1,0 +1,118 @@
+{
+  "name": "@yuanarcsin/dsh-token-tide",
+  "version": "0.3.1",
+  "description": "A lean, read-only DeepSeek Harness usage heatmap with a rolling-year home backdrop, multi-surface dashboards, active time, and localized equivalent spend.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-api-remotes": "^0.2.0-rc.2 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-connection": "^0.2.0-rc.2 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-locale": "^0.2.0-rc.2 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-conversation": "^0.2.0-rc.2 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-settings": "^0.2.0-rc.2 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-host-webserver": "^0.2.0-rc.2 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-session": "^0.2.0-rc.2 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-session-persistence": "^0.2.0-rc.2 || ^0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-sidebar-right": "^0.2.0-rc.2 || ^0.3.0-rc.2"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-api-remotes": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-connection": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-locale": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-conversation": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-settings": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-host-webserver": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-session": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-session-persistence": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar-right": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.0-rc.2": "compatible",
+        "0.2.1-rc.2": "compatible",
+        "0.2.1-rc.5": "compatible",
+        "0.2.2-rc.4": "compatible",
+        "0.2.3-alpha.3": "compatible",
+        "0.3.0-rc.2": "compatible"
+      }
+    }
+  },
+  "scripts": {
+    "check": "node --check lib/usage.js && node --check lib/config.js && node --check lib/index.js && node --check lib/client.js",
+    "test": "node scripts/identity-smoke.mjs && node scripts/smoke.mjs && node scripts/settings-smoke.mjs && node scripts/rc1-session-smoke.mjs && node scripts/cache-reload-smoke.mjs",
+    "prepublishOnly": "npm run check && npm test"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.2.0-rc.2 || ^0.3.0-rc.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuanarcsin/dsh-token-tide.git"
+  },
+  "homepage": "https://github.com/yuanarcsin/dsh-token-tide#readme",
+  "bugs": {
+    "url": "https://github.com/yuanarcsin/dsh-token-tide/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "token-tide",
+    "usage-heatmap",
+    "dashboard"
+  ]
+}
